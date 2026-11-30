@@ -1,6 +1,11 @@
-{ pkgs, zen-browser, hermes-agent, ... }:
+{ pkgs, zen-browser, hermes-agent, nixpkgs-unstable, ... }:
 
 let
+  unstable = import nixpkgs-unstable {
+    system = pkgs.stdenv.hostPlatform.system;
+    config.allowUnfree = true;
+  };
+
   enableVisualParadigm = true;
   visualParadigm = import ./packages/visual-paradigm.nix { inherit pkgs; };
 
@@ -153,20 +158,6 @@ in
     };
   };
 
-  # -- Fzf ----------------------------------------------------------------------
-
-  programs.fzf = {
-    enable = true;
-    enableZshIntegration = true;
-  };
-
-  # -- Yazi----------------------------------------------------------------------
-
-  programs.yazi = {
-    enable = true;
-    enableZshIntegration = true;
-  };
-
   # ── GPG ──────────────────────────────────────────────────────────────────────
 
   # Gestisce ~/.gnupg/gpg.conf (nessuna opzione extra per ora)
@@ -248,6 +239,16 @@ in
 
   # -- Software per utente -----------------------------------------------------
 
+  programs.fzf = {
+    enable = true;
+    enableZshIntegration = true;
+  };
+
+  programs.yazi = {
+    enable = true;
+    enableZshIntegration = true;
+  };
+
   home.packages = (with pkgs; [
     # Browser
     zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
@@ -279,12 +280,12 @@ in
     gnupg
     pass
     pinentry-curses
-    openssl
+    # openssl
     lazygit
     wlr-randr
     thunderbird
     qalculate-gtk
-    netcat-gnu
+    # netcat-gnu
 
     # Produttività
     obsidian
@@ -293,6 +294,7 @@ in
     pandoc
 
     # Programmazione generale
+    unstable.claude-code
     hermes-agent.packages.${pkgs.stdenv.hostPlatform.system}.default
     hermes-agent.packages.${pkgs.stdenv.hostPlatform.system}.desktop
     nil

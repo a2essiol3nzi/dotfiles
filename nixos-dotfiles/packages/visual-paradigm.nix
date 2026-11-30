@@ -5,18 +5,9 @@ let
   build = "20261101";
   archiveName = "Visual_Paradigm_CE_18_1_${build}_Linux64_InstallFree.tar.gz";
 
-  archive = pkgs.requireFile {
-    name = archiveName;
+  archive = pkgs.fetchurl {
+    url = "https://eu8.dl.visual-paradigm.com/visual-paradigm/vpce18.1/${build}/${archiveName}";
     hash = "sha256-FhF1CKtXyyhOE9cuAhM3pHrXjukpGfNJTZznJaPHcI8=";
-    message = ''
-      Visual Paradigm ${version} build ${build} must be added manually to the Nix store.
-
-      Download the Linux 64-bit InstallFree archive from:
-        https://www.visual-paradigm.com/download/community.jsp?platform=linux
-
-      Then run:
-        nix-store --add-fixed sha256 /path/to/${archiveName}
-    '';
   };
 
   payload = pkgs.stdenvNoCC.mkDerivation {

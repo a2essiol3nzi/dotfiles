@@ -3,6 +3,7 @@
 
   inputs = {
     nixpkgs.url = "nixpkgs/nixos-26.05";
+    nixpkgs-unstable.url = "nixpkgs/nixos-unstable";
     # nixpkgs.url = "nixpkgs/nixos-unstable";
 
     zen-browser = {
@@ -20,7 +21,7 @@
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, zen-browser, hermes-agent, ... }: {
+  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, zen-browser, hermes-agent, ... }: {
     nixosConfigurations.ZeNix = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit zen-browser hermes-agent; };
@@ -33,7 +34,7 @@
             useUserPackages = true;
             users.axel = import ./home.nix;
             backupFileExtension = "backup";
-            extraSpecialArgs = { inherit zen-browser hermes-agent; };
+            extraSpecialArgs = { inherit zen-browser hermes-agent nixpkgs-unstable; };
           };
         }
       ];
