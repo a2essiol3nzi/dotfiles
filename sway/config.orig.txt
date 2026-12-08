@@ -5,10 +5,8 @@
 #========================#
 # Appearance and Theming #
 #========================#
-# Use pywal for color scheme
-# -> "wal [optional flags] -i <pathtowallpaper>" command will automaticly change the Wallpaper and general theme
-include $HOME/.cache/wal/colors-sway
-set $wallpaper /home/axel/Pictures/Wallpapers/art/theNinthWave.jpg
+include $HOME/.cache/wallust/colors-sway
+set $wallpaper /home/axel/Pictures/Wallpapers/art/fallen-angel-cabanel.jpg
 # Declare Colors:
 set $color_urgent #fb4934
 
@@ -54,10 +52,8 @@ output HDMI-A-1 {
 #====================================#
 # Activate the panel                 #
 #====================================#
-# Set the waybar command for the application launcher:
-bar {
-    swaybar_command waybar
-}
+# Launch waybar directly (swaybar_command can't pass -c to waybar)
+exec waybar -c $HOME/.config/sway/waybar/sway-top-black/config.jsonc -s $HOME/.config/sway/waybar/sway-top-black/style.css
 
 
 #====================================#
@@ -66,12 +62,14 @@ bar {
 # Set the modifier key: Mod4=SUPER Mod1=Alt
 set $mod Mod1
 
+# Toggle the bar visibility:
+bindsym $mod+Shift+b exec pkill -USR1 waybar
 
 # Set up a shortcut to reload this config file:
 bindsym $mod+Shift+r reload
 
 # Quit your current session and return to the log-in manager/tty:
-bindsym $mod+Shift+q exec $HOME/.config/sway/Scripts/exit.sh
+bindsym $mod+Shift+q exec bash $HOME/.config/sway/Scripts/exit.sh
 
 # Screen locking (automatic, with a timeout)
 set $lock swaylock -c 550000
@@ -225,6 +223,8 @@ bindsym $mod+minus scratchpad show
 #===============================#
 input * {
     xkb_layout it
+    # repeat_rate 35
+    # repeat_delay 200
 }
 
 input type:touchpad {
@@ -256,7 +256,6 @@ bindsym $mod+Shift+e exec "swaymsg output eDP-1 enable"
 # Keyboard Shortcuts (launching applications) #
 #=============================================#
 # Set up bemenu to replace dmenu as the launcher of choice:
-# https://github.com/philj56/tofi
 set $menucmd bemenu-run -i -l '10 down' -p Run:
 bindsym Mod4+p exec $menucmd
 
@@ -268,16 +267,16 @@ set $term kitty
 bindsym Mod4+Return exec $term
 
 # Launch your browser:
-bindsym Mod4+b exec zen-browser
+bindsym Mod4+b exec zen
 
 # Open file manager
-bindsym Mod4+f exec pcmanfm
+bindsym Mod4+f exec kitty yazi
 
-# PassShow
-bindsym $mod+Mod4+p exec kitty -- "$HOME/Projects/My_Ideas/scripts/wrapper_pass.sh"
+# Pass-fzf
+bindsym $mod+Mod4+p exec kitty -- "$HOME/Projects/My_Ideas/scripts/pass_fzf.sh"
 
 # Take a screenshot
-bindsym Print exec ~/.config/sway/Scripts/screenshot.sh
+bindsym Print exec "bash $HOME/Projects/Dotfiles/scripts/screenshot.sh"
 
 #======#
 # Misc #

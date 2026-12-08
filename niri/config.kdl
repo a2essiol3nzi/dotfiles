@@ -266,7 +266,7 @@ layout {
 // Note that running niri as a session supports xdg-desktop-autostart,
 // which may be more convenient to use.
 spawn-sh-at-startup "waybar -c $HOME/.config/niri/waybar/niri-mine/config.jsonc -s $HOME/.config/niri/waybar/niri-mine/style.css"
-spawn-sh-at-startup "swaybg -i $HOME/Pictures/Wallpapers/beach.jpg"
+spawn-sh-at-startup "swaybg -i $HOME/Pictures/Wallpapers/art/fallen-angel-cabanel.jpg"
 
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
@@ -310,7 +310,7 @@ animations {
 // Example: enable rounded corners for all windows.
 // (This example rule is commented out with a "/-" in front.)
 window-rule {
-    geometry-corner-radius 8
+    geometry-corner-radius 5
     clip-to-geometry true
 }
 
