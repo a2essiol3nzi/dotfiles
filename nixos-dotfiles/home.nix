@@ -1,4 +1,4 @@
-{ pkgs, zen-browser, hermes-agent, nixpkgs-unstable, ... }:
+{ pkgs, zen-browser, hermes-agent, nixpkgs-unstable, llm-agents, ... }:
 
 let
   unstable = import nixpkgs-unstable {
@@ -9,8 +9,8 @@ let
   enableVisualParadigm = true;
   visualParadigm = import ./packages/visual-paradigm.nix { inherit pkgs; };
 
-  enableCodex = true;
-  codexPackage = import ./packages/codex.nix { inherit pkgs; };
+  # enableCodex = true;
+  # codexPackage = import ./packages/codex.nix { inherit pkgs; };
 
   # helium = pkgs.appimageTools.wrapType2 {
   #   pname = "helium";
@@ -286,6 +286,7 @@ in
     thunderbird
     qalculate-gtk
     # netcat-gnu
+    pavucontrol
 
     # Produttività
     obsidian
@@ -295,8 +296,9 @@ in
 
     # Programmazione generale
     unstable.claude-code
-    hermes-agent.packages.${pkgs.stdenv.hostPlatform.system}.default
-    hermes-agent.packages.${pkgs.stdenv.hostPlatform.system}.desktop
+    llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.claude-desktop
+    # hermes-agent.packages.${pkgs.stdenv.hostPlatform.system}.default
+    # hermes-agent.packages.${pkgs.stdenv.hostPlatform.system}.desktop
     nil
     gcc
     gnumake
@@ -311,11 +313,12 @@ in
     pyright
     jdk
     # jdt-language-server
+    nodejs
     tinymist
     clang-tools
   ]) ++ pkgs.lib.optionals enableVisualParadigm [
     visualParadigm
-  ] ++ pkgs.lib.optionals enableCodex [
-    codexPackage
+  # ] ++ pkgs.lib.optionals enableCodex [
+  #   codexPackage
   ];
 }
